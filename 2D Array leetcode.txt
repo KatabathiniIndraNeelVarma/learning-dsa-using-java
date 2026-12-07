@@ -1,0 +1,63 @@
+example for printing the diagonals of the given matrix
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int[][] arr={{1,2,3,11},{4,5,6,12},{7,8,9,13}};
+      int r=arr.length;
+      int c=arr[0].length;
+      int i=0;
+      int j=2; 
+      while(i<r&&j<c){
+        System.out.println(arr[i][j]);
+        i++;
+        j++;
+      }
+    }
+}
+output:
+3
+12
+
+
+
+here I solved leetcode Question
+766.Toeplitz Matrix
+solution:
+class Solution {
+    public boolean isValid(int[][] matrix, int x, int y) {
+        int r = matrix.length;
+        int c = matrix[0].length;
+        int i=x;
+        int j=y;
+        boolean isValid = true;
+        int temp = matrix[x][y];
+        while (x < r && y < c) {
+            if (matrix[x][y] != temp) {
+                isValid = false;
+            }
+            x++;
+            y++;
+        }
+        return isValid;
+    }
+
+    public boolean isToeplitzMatrix(int[][] matrix) {
+        boolean ans=true;
+        int r=matrix.length;
+        int c=matrix[0].length;
+        for(int j=0;j<c;j++){
+            boolean val=isValid(matrix,0,j);
+            if(val==false){
+                ans=false;
+            }
+        }
+        for(int i=1;i<r;i++){
+            boolean val=isValid(matrix,i,0);
+             if(val==false){
+                ans=false;
+            }
+        }
+        return ans;
+    }
+}
